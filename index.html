@@ -1,5 +1,5 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#050b17"><title>SYSTEM — Evolução Humana</title><style>body{background:#050b17;color:#dcecff;font:16px system-ui;margin:0}main{max-width:650px;margin:auto;padding:18px}h1,h2{color:#61d5ff;letter-spacing:2px}section{border:1px solid #25486b;background:#101d30;padding:16px;margin:12px 0;border-radius:10px}button,input,select{font:inherit;color:inherit;background:#142b43;border:1px solid #397ba1;border-radius:6px;padding:10px;margin:4px}button{cursor:pointer}button:disabled{opacity:.4}progress{width:100%;accent-color:#38bdf8}small{color:#9ab2cc}nav{display:flex;flex-wrap:wrap}label{display:block;padding:8px 0} .gold{color:#facc15}.red{color:#fb7185}</style><main><h1>S Y S T E M</h1><small>EVOLUÇÃO HUMANA • V1.0 • PROTÓTIPO INTEGRADO</small><section id="status"></section><nav id="nav"></nav><section id="page"></section><small>Dados salvos neste navegador. Indicadores de saúde são virtuais, não clínicos.</small></main><script>
-const R=['E','D','C','B','A','A+','S','S+','SS','SS+','SSS','SP'],L=[1,10,20,35,50,75,100,150,200,300,500,1000],X=[100,250,500,1000,2500,5000,10000,25000,50000,100000,250000,1000000],G=[5,10,20,40,80,150,250,400,600,1000,2500,5000];const tasks=['Arrumar a cama','Organizar ambiente','Ler 10 páginas','Planejar o dia','Registrar gastos','Meditar 10 minutos','Alongar quando apropriado','Manter hidratação adequada','Estudar 30 minutos','Praticar uma habilidade 30 minutos'];const key='system-v1';let s;try{s=JSON.parse(localStorage.getItem(key))}catch{}s=s||{level:1,xp:0,g:0,hp:100,mp:100,ep:100,day:'',done:[],bonus:false,start:Date.now(),events:{},history:[],goals:[],notes:[],items:[],protect:false,pa:0};s.attrs??=Object.fromEntries(['Força','Resistência','Vitalidade','Inteligência','Disciplina','Finanças','Controle mental','Carisma'].map(a=>[a,10]));s.skills??=[];s.ph??=0;s.classe??='';s.rank??=L.reduce((a,v,i)=>s.level>=v?i:a,0);s.closed??=-1;s.protectedCycles??={};let tab='Missões';const modules=['Missões','Eventos','Status vital','Loja','Objetivos','Grimório','Histórico','Expansões','Atributos','Classes','Habilidades','Backup'];const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const eligible=()=>L.reduce((a,v,i)=>s.level>=v?i:a,0);const rank=()=>s.rank;function save(){localStorage.setItem(key,JSON.stringify(s))}function gain(x,g){s.xp+=x;s.g+=g;while(s.xp>=1000*s.level){s.xp-=1000*s.level;s.level++;s.pa++;s.ph++;s.history.push('Subiu para level '+s.level)}}function daily(){let d=new Date().toLocaleDateString('en-CA');if(s.day!==d){s.day=d;s.done=[];s.bonus=false}}function act(i){daily();if(s.protect||s.done.includes(i))return;s.done.push(i);gain(i<8?5:10,0);s.history.push(tasks[i]);if(s.done.length===10&&!s.bonus){gain(25,100);s.pa++;s.bonus=true}render()}function cycle(){let d=Math.max(0,Math.floor((Date.now()-s.start)/86400000));return {n:Math.floor(d/10),d:d%10}}const AP=[1,2,3,4,5,7,10,15,20,30,50,100];
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SYSTEM — Evolução Humana</title><style>body{background:#050b17;color:#dcecff;font:16px system-ui;margin:0}main{max-width:650px;margin:auto;padding:18px}h1,h2{color:#61d5ff;letter-spacing:2px}section{border:1px solid #25486b;background:#101d30;padding:16px;margin:12px 0;border-radius:10px}button,input,select{font:inherit;color:inherit;background:#142b43;border:1px solid #397ba1;border-radius:6px;padding:10px;margin:4px}button{cursor:pointer}button:disabled{opacity:.4}progress{width:100%;accent-color:#38bdf8}small{color:#9ab2cc}nav{display:flex;flex-wrap:wrap}label{display:block;padding:8px 0} .gold{color:#facc15}.red{color:#fb7185}body{padding-bottom:90px}main{max-width:720px}section{box-shadow:0 0 18px #38bdf811}#nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#081525;display:flex;justify-content:center;border-top:1px solid #397ba1;padding:8px 0 env(safe-area-inset-bottom)}#nav button{flex:1;max-width:140px;font-size:12px;padding:12px 2px;margin:2px}#nav .active{color:#61d5ff;border-color:#61d5ff}#subnav{display:flex;flex-wrap:wrap}#page{animation:appear .25s ease}@keyframes appear{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}[hidden]{display:none!important}#notice{color:#61d5ff;min-height:24px}#cloudStatus{overflow-wrap:anywhere}</style><main><h1>S Y S T E M</h1><small>EVOLUÇÃO HUMANA • V2.0 • ASCENSÃO</small><section id="status" hidden></section><nav id="nav" hidden></nav><div id="subnav" hidden></div><div id="notice" hidden role="status"></div><section id="page" hidden></section><small>Progresso individual por conta Google. Indicadores de saúde são virtuais, não clínicos.</small></main><script>
+const R=['E','D','C','B','A','A+','S','S+','SS','SS+','SSS','SP'],L=[1,10,20,35,50,75,100,150,200,300,500,1000],X=[100,250,500,1000,2500,5000,10000,25000,50000,100000,250000,1000000],G=[5,10,20,40,80,150,250,400,600,1000,2500,5000];const tasks=['Arrumar a cama','Organizar ambiente','Ler 10 páginas','Planejar o dia','Registrar gastos','Meditar 10 minutos','Alongar quando apropriado','Manter hidratação adequada','Estudar 30 minutos','Praticar uma habilidade 30 minutos'];const key='system-v1-guest';let s;try{s=JSON.parse(localStorage.getItem(key))}catch{}s=s||{level:1,xp:0,g:0,hp:100,mp:100,ep:100,day:'',done:[],bonus:false,start:Date.now(),events:{},history:[],goals:[],notes:[],items:[],protect:false,pa:0};s.attrs??=Object.fromEntries(['Força','Resistência','Vitalidade','Inteligência','Disciplina','Finanças','Controle mental','Carisma'].map(a=>[a,10]));s.skills??=[];s.ph??=0;s.classe??='';s.rank??=L.reduce((a,v,i)=>s.level>=v?i:a,0);s.closed??=-1;s.protectedCycles??={};let tab='Missões';const modules=['Missões','Eventos','Status vital','Loja','Objetivos','Grimório','Histórico','Expansões','Atributos','Classes','Habilidades','Backup'];const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const eligible=()=>L.reduce((a,v,i)=>s.level>=v?i:a,0);const rank=()=>s.rank;function save(){localStorage.setItem(key,JSON.stringify(s))}function gain(x,g){s.xp+=x;s.g+=g;while(s.xp>=1000*s.level){s.xp-=1000*s.level;s.level++;s.pa++;s.ph++;s.history.push('Subiu para level '+s.level)}}function daily(){let d=new Date().toLocaleDateString('en-CA');if(s.day!==d){s.day=d;s.done=[];s.bonus=false}}function act(i){daily();if(s.protect||s.done.includes(i))return;s.done.push(i);gain(i<8?5:10,0);s.history.push(tasks[i]);if(s.done.length===10&&!s.bonus){gain(25,100);s.pa++;s.bonus=true}render()}function cycle(){let d=Math.max(0,Math.floor((Date.now()-s.start)/86400000));return {n:Math.floor(d/10),d:d%10}}const AP=[1,2,3,4,5,7,10,15,20,30,50,100];
 const themes=[['Fortaleza da disciplina','Organizar o ambiente','Resolver uma pendência','Planejar os próximos dias'],['Templo do conhecimento','Ler material educativo','Praticar uma habilidade','Registrar o aprendizado'],['Portal da estratégia','Revisar gastos','Definir uma meta','Executar uma etapa da meta'],['Guardião da vontade','Concluir uma tarefa prioritária','Praticar concentração','Registrar o progresso']];
 function eventFor(n){return s.events[n]??=( {done:[],r:rank(),theme:n%themes.length,scale:1} );}
 function settle(n){let e=eventFor(n);if(e.settled)return;e.settled=true;let f=e.done.length/3;let m=f===1?1:f>=.75?.75:f>=.5?.5:f>=.25?.25:0;if(s.protectedCycles[n]){s.history.push('Portal '+(n+1)+' protegido');return}if(f<1){gain(Math.floor(X[e.r]*m),Math.floor(G[e.r]*m));s.xp=Math.max(0,s.xp-Math.floor(X[e.r]*.1*(1-m)));s.g=Math.max(0,s.g-Math.floor(G[e.r]*2*(1-m)));s.history.push('Portal '+(n+1)+' encerrado: '+Math.round(f*100)+'%');}}
@@ -10,7 +10,7 @@ const classes=['Guerreiro','Assassino','Mago','Guardião','Mercador','Estrategis
 function skill(i){let a=skills[i];if(!s.skills.includes(i)&&s.ph>=a[1]&&(a[2]<0||s.skills.includes(a[2]))){s.ph-=a[1];s.skills.push(i);render()}}
 function promote(){if(rank()<eligible()&&!s.protect){s.rank++;s.history.push('Promoção ao rank '+R[s.rank]);render()}}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='SYSTEM-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-async function restore(f){try{let v=JSON.parse(await f.text());if(!Number.isInteger(v.level)||v.level<1||!Array.isArray(v.history)||!v.attrs||!v.events||!Array.isArray(v.skills)||!Number.isInteger(v.rank)||v.rank<0||v.rank>11||!Number.isFinite(v.start)||!Number.isFinite(v.xp)||!Number.isFinite(v.g))throw Error();if(confirm('Substituir progresso atual?')){s=v;render()}}catch{alert('Backup incompatível')}}
+async function restore(f){const owner=window.systemOwner;try{let v=JSON.parse(await f.text());if(!Number.isInteger(v.level)||v.level<1||!Array.isArray(v.history)||!v.attrs||!v.events||!Array.isArray(v.skills)||!Number.isInteger(v.rank)||v.rank<0||v.rank>11||!Number.isFinite(v.start)||!Number.isFinite(v.xp)||!Number.isFinite(v.g))throw Error();if(owner===window.systemOwner && owner && confirm('Substituir progresso desta conta?')){s=v;render()}}catch{alert('Backup incompatível')}}
 function buy(n,p){if(s.g<p)return;s.g-=p;s.items.push(n);s.history.push('Resgate: '+n);render()}function add(k){let v=document.getElementById('entry').value.trim();if(v){s[k].push(v);render()}}function vital(k,v){s[k]=Number(v);render()}function render(){daily();tick();save();document.getElementById('status').innerHTML=`<h2>LV. ${s.level} • RANK ${R[rank()]}</h2>XP ${s.xp} / ${s.level*1000}<progress value="${s.xp}" max="${s.level*1000}"></progress><p class="gold">${s.g} G • ${s.pa} PA</p>HP ${s.hp}% · MP ${s.mp}% · EP ${s.ep}%`;document.getElementById('nav').innerHTML=modules.map(m=>`<button onclick="tab='${m}';render()">${m}</button>`).join('');let p='';if(tab==='Missões')p=`<h2>Missões diárias</h2>${s.protect?'<p>Modo recuperação: missões normais pausadas, sem punição.</p>':''}`+tasks.map((t,i)=>`<label><button ${s.protect||s.done.includes(i)?'disabled':''} onclick="act(${i})">${s.done.includes(i)?'✓':'Concluir'}</button> ${t} · ${i<8?5:10} XP</label>`).join('');if(tab==='Eventos'){let c=cycle(),e=s.events[c.n],r=e?e.r:rank();let theme=themes[e?.theme??c.n%themes.length];let goals=theme.slice(1);goals[1]+=' ('+Math.round((20+r*5)*(e?.scale??1))+' min, se adequado)';p=`<h2>Portal ${c.n+1} • Rank ${R[r]} — ${theme[0]}</h2><p>${c.d<7?'Preparação: '+(7-c.d)+' dias até abrir':'Evento aberto: '+(10-c.d)+' dias restantes'}</p><p>${X[r]} XP • ${G[r]} G</p>`+goals.map((t,i)=>`<label><button ${c.d<7||s.protect||e?.done.includes(i)?'disabled':''} onclick="eventAct(${i})">${e?.done.includes(i)?'✓':'Concluir'}</button> ${t}</label>`).join('')+'<small>Penalidades calculadas ao reabrir o aplicativo após o prazo. Eventos protegidos não recebem penalidades.</small>'}if(tab==='Status vital')p='<h2>Indicadores virtuais</h2>'+['hp','mp','ep'].map(k=>`<label>${k.toUpperCase()} ${s[k]}% <input type="range" min="0" max="100" value="${s[k]}" onchange="vital('${k}',this.value)"></label>`).join('')+`<button onclick="s.protect=!s.protect;if(s.protect)s.protectedCycles[cycle().n]=true;render()">${s.protect?'Desativar':'Ativar'} modo recuperação</button><p>Doença ou lesão: priorize cuidados reais. Pontos não medem gravidade.</p>`;if(tab==='Loja')p='<h2>Loja virtual e real</h2>'+[['Escudo virtual',100],['Pergaminho do tempo',150],['Episódio de anime',30],['Cinema',200],['Acessório de guitarra',1000]].map(([n,g])=>`<label>${n} — ${g} G <button ${s.g<g?'disabled':''} onclick="buy('${n}',${g})">Resgatar</button></label>`).join('')+'<p>Inventário: '+s.items.map(esc).join(', ')+'</p><small>Resgates reais dependem do seu orçamento. Itens virtuais registrados, efeitos ainda não ativos.</small>';if(tab==='Objetivos'||tab==='Grimório'){let k=tab==='Objetivos'?'goals':'notes';p=`<h2>${tab}</h2><input id="entry" placeholder="Novo registro"><button onclick="add('${k}')">Adicionar</button>`+s[k].map(v=>`<p>${esc(v)}</p>`).join('')}if(tab==='Histórico')p='<h2>Histórico</h2>'+s.history.slice().reverse().map(v=>`<p>${esc(v)}</p>`).join('');if(tab==='Expansões')p='<h2>Expansões planejadas</h2>'+['Buffs e Debuffs','Maestria','Forja','Aprimoramento','Evolução de classes','Missões surpresa','Reputação','Recordes','Renascimento','Alquimia','Bestiário','Relíquias','Mercado','Arena','Santuário','Contratos','Legado','Grimório','Oráculo IA','Modo férias','Despertar duplo','Títulos equipáveis'].map(v=>`<p>◇ ${v} — ${v==='Grimório'?'básico disponível':'planejado'}</p>`).join('');if(tab==='Atributos')p='<h2>Atributos</h2><p>'+s.pa+' pontos livres</p>'+Object.entries(s.attrs).map(([n,v],i)=>`<label>${n}: ${v} <button onclick="attr(${i})" ${s.pa?'':'disabled'}>+1</button></label>`).join('')+'<p>HP máximo virtual: '+(100+s.attrs.Vitalidade*5)+'</p>';if(tab==='Classes')p='<h2>Classes e promoção</h2><p>Classe: '+esc(s.classe||'Não escolhida')+'</p>'+classes.map((n,i)=>`<button ${s.level<20||s.classe?'disabled':''} onclick="s.classe=classes[${i}];render()">${n}</button>`).join('')+`<p>Promoção: ${rank()<eligible()?'Conclua uma tarefa pessoal relevante e registre a confirmação.':'Level mínimo ainda não alcançado'}</p><button ${rank()>=eligible()||s.protect?'disabled':''} onclick="promote()">Confirmar missão de promoção</button>`;if(tab==='Habilidades')p='<h2>Árvore de habilidades</h2><p>'+s.ph+' PH disponíveis</p>'+skills.map(([n,c,r],i)=>`<label>${n} · ${c} PH <button ${s.skills.includes(i)||s.ph<c||(r>=0&&!s.skills.includes(r))?'disabled':''} onclick="skill(${i})">${s.skills.includes(i)?'Ativa':'Desbloquear'}</button></label>`).join('')+'<small>Bônus gerais selecionados ativos; bônus por categoria ainda pendentes.</small>';if(tab==='Backup')p='<h2>Backup local</h2><button onclick="backup()">Exportar progresso</button><label>Importar backup V0.2 <input type="file" accept=".json" onchange="restore(this.files[0])"></label>';document.getElementById('page').innerHTML=p}
 
 const extra=['Forja','Alquimia','Sombras','Bestiário','Relíquias','Mercado','Maestrias','Arena','Contratos','Legado','Títulos','Oráculo','Santuário','Surpresas','Efeitos'];modules.push(...extra);modules.splice(modules.indexOf('Expansões'),1);
@@ -49,110 +49,41 @@ if(extra.includes(tab))document.getElementById('page').innerHTML='<h2>'+tab+'</h
 if(tab==='Classes'){document.getElementById('page').innerHTML+=`<p>Evolução: ${s.level>=1000?'Primordial':s.level>=500?'Monarca':s.level>=200?'Imperial':s.level>=100?'Lendária':s.level>=50?'Elite':'Inicial'}</p><p>Segunda classe: ${esc(s.second||'Não escolhida')}</p>`+(rank()>=6?classes.filter(a=>a!==s.classe).map(a=>btn(a,`s.second='${a}';render()`,!!s.second)).join(''):'<small>Despertar duplo no Rank S.</small>')}
 if(tab==='Eventos'){let e=eventFor(cycle().n);document.getElementById('page').innerHTML+=`<h3>Boss • ${Math.round((1-e.done.length/3)*100)}% HP</h3><progress max="3" value="${3-e.done.length}"></progress>`}
 if(tab==='Status vital')document.getElementById('page').innerHTML+='<p>HP máximo virtual: '+(100+s.attrs.Vitalidade*5)+'</p>';
-save()};render();
+save()};
 
-</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(console.error)</script> 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-const app = initializeApp({
-  apiKey: "AIzaSyCA4iVxFBI4HvKKFGEhEqzBs6aD86vMBRc",
-  authDomain: "system-evolucao.firebaseapp.com",
-  projectId: "system-evolucao",
-  storageBucket: "system-evolucao.firebasestorage.app",
-  messagingSenderId: "505978466480",
-  appId: "1:505978466480:web:66b594c3cc451798a6cb75"
-});
-
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const painel = document.createElement("section");
-painel.innerHTML = `
-<h2>CONEXÃO SYSTEM</h2>
-<p id="cloudStatus">Verificando conta...</p>
-<button id="cloudLogin">Entrar com Google</button>
-<button id="cloudSave" disabled>Salvar na nuvem</button>
-<button id="cloudLoad" disabled>Recuperar progresso</button>
-<button id="cloudLogout" disabled>Sair da conta</button>
-`;
-
-document.querySelector("main").prepend(painel);
-
-const el = id => document.getElementById(id);
-
-el("cloudLogin").onclick = async () => {
-  try {
-    await signInWithPopup(auth, new GoogleAuthProvider());
-  } catch(e) {
-    alert(e.message);
-  }
-};
-
-onAuthStateChanged(auth, user => {
-  el("cloudStatus").textContent = user
-    ? "Conectado: " + user.email
-    : "Modo local — desconectado";
-
-  el("cloudLogin").disabled = !!user;
-  el("cloudSave").disabled = !user;
-  el("cloudLoad").disabled = !user;
-  el("cloudLogout").disabled = !user;
-});
-
-el("cloudSave").onclick = async () => {
-  try {
-    const user = auth.currentUser;
-    if (!user) return;
-
-    if (!confirm("Salvar progresso atual na nuvem? Isso substitui o backup anterior.")) return;
-
-    const data = localStorage.getItem("system-v1");
-    if (!data) throw new Error("Progresso não encontrado");
-
-    await setDoc(doc(db, "users", user.uid), {
-      progress: data,
-      updatedAt: serverTimestamp()
-    });
-
-    alert("Progresso salvo na nuvem!");
-  } catch(e) {
-    alert(e.message);
-  }
-};
-
-el("cloudLoad").onclick = async () => {
-  try {
-    const user = auth.currentUser;
-    if (!user) return;
-
-    const snap = await getDoc(doc(db, "users", user.uid));
-
-    if (!snap.exists()) {
-      alert("Nenhum backup encontrado.");
-      return;
-    }
-
-    const data = snap.data().progress;
-    const parsed = JSON.parse(data);
-
-    if (!parsed.level || !Array.isArray(parsed.history)) {
-      throw new Error("Backup incompatível");
-    }
-
-    if (confirm("Substituir progresso local pelo backup da nuvem?")) {
-      localStorage.setItem("system-v1", data);
-      location.reload();
-    }
-  } catch(e) {
-    alert(e.message);
-  }
-};
-
-el("cloudLogout").onclick = () => signOut(auth);
+const groups={Início:[],Missões:['Missões'],Eventos:['Eventos','Arena'],Jogador:['Atributos','Classes','Habilidades','Sombras','Maestrias','Títulos','Efeitos','Status vital'],Menu:['Loja','Forja','Alquimia','Mercado','Bestiário','Relíquias','Contratos','Legado','Grimório','Oráculo','Santuário','Surpresas','Objetivos','Histórico','Backup','Configurações']};
+let group='Início';
+const audioPrefs={music:true,effects:true,intro:true,battle:true,mv:35,ev:65,...JSON.parse(localStorage.getItem('system-audio')||'{}')};
+let ac,loop=null,mode='',introPlayed=false;
+function tone(hz,dur,vol,delay=0,type='sine'){if(!ac||ac.state!=='running'||!vol)return;let o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;o.type=type;o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dur+.02)}
+function sound(kind){if(!audioPrefs.effects)return;let v=audioPrefs.ev/100*.12;let notes=kind==='click'?[740]:kind==='level'?[262,330,392,523]:kind==='rank'?[330,440,660,880]:[440,660];notes.forEach((n,i)=>tone(n,kind==='click'?.055:.22,v,i*.12,'triangle'))}
+function musicMode(){let next=!audioPrefs.music||document.hidden||!window.systemOwner?'':group==='Eventos'&&cycle().d>=7&&audioPrefs.battle?'battle':tab==='Santuário'?'calm':'';if(next===mode)return;clearInterval(loop);mode=next;if(!mode)return;const phrase=()=>{let notes=mode==='battle'?[110,110,165,130,110,196,165,130]:[196,247,294,247,220,262,330,262];notes.forEach((n,i)=>tone(n,mode==='battle'?.22:.65,audioPrefs.mv/100*.09,i*(mode==='battle'?.3:.65),'triangle'))};phrase();loop=setInterval(phrase,mode==='battle'?2400:5200)}
+document.addEventListener('click',async e=>{if(!e.target.closest('button'))return;try{ac??=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();if(!introPlayed){introPlayed=true;if(audioPrefs.music&&audioPrefs.intro)[130,196,261,392,523].forEach((n,i)=>tone(n,.65,audioPrefs.mv/100*.12,i*.17,'triangle'))}sound('click');musicMode()}catch{}},true);
+document.addEventListener('visibilitychange',musicMode);
+function choose(g,t){group=g;tab=t||groups[g][0]||'Início';render()}
+function pref(k,v){audioPrefs[k]=v;localStorage.setItem('system-audio',JSON.stringify(audioPrefs));mode='!';musicMode()}
+const gameRender=render;let previousLevel,previousRank,previousDone,previousWins;
+render=function(){gameRender();document.getElementById('nav').innerHTML=Object.keys(groups).map(g=>`<button class="${group===g?'active':''}" onclick="choose('${g}')">${({Início:'⌂',Missões:'▤',Eventos:'⚔',Jogador:'◇',Menu:'☰'})[g]} ${g}</button>`).join('');document.getElementById('subnav').innerHTML=groups[group].map(t=>`<button onclick="choose('${group}','${t}')">${t}</button>`).join('');if(tab==='Início'){let c=cycle();document.getElementById('page').innerHTML=`<h2>STATUS DO JOGADOR</h2><p>Missões diárias: ${s.done.length}/10</p><progress max="10" value="${s.done.length}"></progress><h2>PRÓXIMO PORTAL</h2><p>${themes[c.n%themes.length][0]}</p><p>${c.d<7?'Abre em '+(7-c.d)+' dias':'Evento aberto • '+(10-c.d)+' dias restantes'}</p><button onclick="choose('Missões')">Ver missões</button>`}if(tab==='Configurações'){document.getElementById('page').innerHTML='<h2>Áudio</h2>'+[['music','Música'],['intro','Abertura'],['battle','Batalha'],['effects','Efeitos']].map(([k,n])=>`<label><input type="checkbox" ${audioPrefs[k]?'checked':''} onchange="pref('${k}',this.checked)">${n}</label>`).join('')+[['mv','Volume música'],['ev','Volume efeitos']].map(([k,n])=>`<label>${n}<input type="range" min="0" max="100" value="${audioPrefs[k]}" oninput="pref('${k}',Number(this.value))"></label>`).join('')}
+if(previousLevel!==undefined){let msg='';if(s.rank>previousRank){sound('rank');msg='RANK PROMOVIDO'}else if(s.level>previousLevel){sound('level');msg='LEVEL UP'}else if(s.wins>previousWins||s.done.length>previousDone){sound('reward');msg='RECOMPENSA RECEBIDA'}if(msg){document.getElementById('notice').textContent=msg;navigator.vibrate?.(60)}}previousLevel=s.level;previousRank=s.rank;previousDone=s.done.length;previousWins=s.wins;musicMode()};
+function resetVisual(){previousLevel=previousRank=previousDone=previousWins=undefined;group='Início';tab='Início';document.getElementById('notice').textContent=''}
 </script>
-
-
-</html>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+import {getFirestore,doc,getDocFromServer,setDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+const app=initializeApp({apiKey:'AIzaSyCA4iVxFBI4HvKKFGEhEqzBs6aD86vMBRc',authDomain:'system-evolucao.firebaseapp.com',projectId:'system-evolucao',storageBucket:'system-evolucao.firebasestorage.app',messagingSenderId:'505978466480',appId:'1:505978466480:web:66b594c3cc451798a6cb75'});
+const auth=getAuth(app),db=getFirestore(app),el=id=>document.getElementById(id);
+const panel=document.createElement('section');panel.innerHTML='<h2>CONEXÃO SYSTEM</h2><p id="cloudStatus">Verificando conta...</p><button id="login">Entrar com Google</button><button id="sync" disabled>Salvar na nuvem</button><button id="load" disabled>Recuperar progresso</button><button id="logout" disabled>Sair</button>';document.querySelector('main').prepend(panel);
+let epoch=0,ready=false,timer,dirty=false,writing=false,last='';window.systemOwner=null;
+const local=uid=>'system-v2:'+uid;
+function visible(v){['status','nav','subnav','page','notice'].forEach(id=>el(id).hidden=!v)}visible(false);
+function fresh(){return {level:1,xp:0,g:0,hp:100,mp:100,ep:100,day:'',done:[],bonus:false,start:Date.now(),events:{},history:[],goals:[],notes:[],items:[],protect:false,pa:0,attrs:Object.fromEntries(['Força','Resistência','Vitalidade','Inteligência','Disciplina','Finanças','Controle mental','Carisma'].map(a=>[a,10])),skills:[],ph:0,classe:'',rank:0,closed:-1,protectedCycles:{}}}
+function parse(raw){let v=JSON.parse(raw);if(!Number.isInteger(v.level)||v.level<1||!Array.isArray(v.history)||!v.attrs||!v.events||!Array.isArray(v.skills)||!Number.isFinite(v.start)||!Number.isFinite(v.xp)||!Number.isFinite(v.g)||!Number.isInteger(v.rank)||v.rank<0||v.rank>11)throw Error('Backup incompatível');return {...fresh(),...v}}
+async function flush(){clearTimeout(timer);let uid=window.systemOwner;if(!ready||!uid||auth.currentUser?.uid!==uid||writing||!dirty)return;let data=JSON.stringify(s),version=epoch;writing=true;try{await setDoc(doc(db,'users',uid),{progress:data,updatedAt:serverTimestamp()});if(version===epoch){dirty=JSON.stringify(s)!==data;localStorage.setItem(local(uid)+':dirty',dirty?'1':'0');el('cloudStatus').textContent='Conectado: '+auth.currentUser.email+' • salvo na nuvem'}}catch(e){if(version===epoch)el('cloudStatus').textContent='Salvo no celular; nuvem pendente: '+e.message}finally{writing=false;if(version===epoch&&dirty&&JSON.stringify(s)!==data)timer=setTimeout(flush,1200)}}
+save=function(){let uid=window.systemOwner;if(!ready||!uid||auth.currentUser?.uid!==uid)return;let data=JSON.stringify(s);localStorage.setItem(local(uid),data);if(data!==last){last=data;dirty=true;localStorage.setItem(local(uid)+':dirty','1');clearTimeout(timer);timer=setTimeout(flush,1200)}};
+el('login').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){alert(e.message)}};
+onAuthStateChanged(auth,async user=>{let version=++epoch;clearTimeout(timer);ready=false;window.systemOwner=null;visible(false);musicMode();el('login').disabled=!!user;el('logout').disabled=!user;el('sync').disabled=el('load').disabled=true;if(!user){s=fresh();el('cloudStatus').textContent='Entre com Google para jogar.';return}el('cloudStatus').textContent='Carregando conta...';try{let cached=localStorage.getItem(local(user.uid)),pending=localStorage.getItem(local(user.uid)+':dirty')==='1',raw=null;try{let snap=await getDocFromServer(doc(db,'users',user.uid));raw=snap.exists()?snap.data().progress:null;if(pending&&cached&&raw&&cached!==raw){raw=confirm('Existe progresso local pendente. Usar o progresso deste celular? Cancelar usa a nuvem.')?cached:raw}else if(pending&&cached)raw=cached}catch(e){if(!cached)throw e;raw=cached;pending=true}if(version!==epoch||auth.currentUser?.uid!==user.uid)return;s=raw?parse(raw):fresh();window.systemOwner=user.uid;ready=true;dirty=pending;last=JSON.stringify(s);resetVisual();render();visible(true);el('sync').disabled=el('load').disabled=false;el('cloudStatus').textContent='Conectado: '+user.email;if(dirty)timer=setTimeout(flush,1200)}catch(e){if(version===epoch)el('cloudStatus').textContent='Não foi possível carregar: '+e.message}});
+el('sync').onclick=()=>{dirty=true;flush()};el('load').onclick=async()=>{let uid=window.systemOwner,v=epoch;if(!ready||writing)return;try{let snap=await getDocFromServer(doc(db,'users',uid));if(v!==epoch||uid!==window.systemOwner)return;if(!snap.exists())return alert('Nenhum backup encontrado');if(confirm('Substituir progresso desta conta pelo backup?')){clearTimeout(timer);s=parse(snap.data().progress);dirty=false;last=JSON.stringify(s);localStorage.setItem(local(uid)+':dirty','0');resetVisual();render()}}catch(e){alert(e.message)}};
+el('logout').onclick=async()=>{if(writing)return alert('Aguarde o salvamento.');await flush();if(dirty&&!confirm('Backup pendente. Sair mantendo os dados neste celular?'))return;await signOut(auth)};
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.error)</script></html>
