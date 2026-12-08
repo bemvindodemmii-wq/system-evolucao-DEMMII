@@ -51,4 +51,108 @@ if(tab==='Eventos'){let e=eventFor(cycle().n);document.getElementById('page').in
 if(tab==='Status vital')document.getElementById('page').innerHTML+='<p>HP máximo virtual: '+(100+s.attrs.Vitalidade*5)+'</p>';
 save()};render();
 
-</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(console.error)</script></html>
+</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(console.error)</script> 
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyCA4iVxFBI4HvKKFGEhEqzBs6aD86vMBRc",
+  authDomain: "system-evolucao.firebaseapp.com",
+  projectId: "system-evolucao",
+  storageBucket: "system-evolucao.firebasestorage.app",
+  messagingSenderId: "505978466480",
+  appId: "1:505978466480:web:66b594c3cc451798a6cb75"
+});
+
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const painel = document.createElement("section");
+painel.innerHTML = `
+<h2>CONEXÃO SYSTEM</h2>
+<p id="cloudStatus">Verificando conta...</p>
+<button id="cloudLogin">Entrar com Google</button>
+<button id="cloudSave" disabled>Salvar na nuvem</button>
+<button id="cloudLoad" disabled>Recuperar progresso</button>
+<button id="cloudLogout" disabled>Sair da conta</button>
+`;
+
+document.querySelector("main").prepend(painel);
+
+const el = id => document.getElementById(id);
+
+el("cloudLogin").onclick = async () => {
+  try {
+    await signInWithPopup(auth, new GoogleAuthProvider());
+  } catch(e) {
+    alert(e.message);
+  }
+};
+
+onAuthStateChanged(auth, user => {
+  el("cloudStatus").textContent = user
+    ? "Conectado: " + user.email
+    : "Modo local — desconectado";
+
+  el("cloudLogin").disabled = !!user;
+  el("cloudSave").disabled = !user;
+  el("cloudLoad").disabled = !user;
+  el("cloudLogout").disabled = !user;
+});
+
+el("cloudSave").onclick = async () => {
+  try {
+    const user = auth.currentUser;
+    if (!user) return;
+
+    if (!confirm("Salvar progresso atual na nuvem? Isso substitui o backup anterior.")) return;
+
+    const data = localStorage.getItem("system-v1");
+    if (!data) throw new Error("Progresso não encontrado");
+
+    await setDoc(doc(db, "users", user.uid), {
+      progress: data,
+      updatedAt: serverTimestamp()
+    });
+
+    alert("Progresso salvo na nuvem!");
+  } catch(e) {
+    alert(e.message);
+  }
+};
+
+el("cloudLoad").onclick = async () => {
+  try {
+    const user = auth.currentUser;
+    if (!user) return;
+
+    const snap = await getDoc(doc(db, "users", user.uid));
+
+    if (!snap.exists()) {
+      alert("Nenhum backup encontrado.");
+      return;
+    }
+
+    const data = snap.data().progress;
+    const parsed = JSON.parse(data);
+
+    if (!parsed.level || !Array.isArray(parsed.history)) {
+      throw new Error("Backup incompatível");
+    }
+
+    if (confirm("Substituir progresso local pelo backup da nuvem?")) {
+      localStorage.setItem("system-v1", data);
+      location.reload();
+    }
+  } catch(e) {
+    alert(e.message);
+  }
+};
+
+el("cloudLogout").onclick = () => signOut(auth);
+</script>
+
+
+</html>
